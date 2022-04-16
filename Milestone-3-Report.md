@@ -13,3 +13,10 @@ Next we just didn't store anything over $100 as there's no way these would make 
 
 ### Tests
 The app's speed on a standardized search was measured before and after the changes were implemented. Before the results came back in ~8s and now they take ~4s. This isn't under 3 like we hoped but is still a 50% improvement. The order and details of results was also checked before and after to make sure no unwanted changes were made. More detail and screenshots can be seen in the PR [here](https://github.com/RcrossF/BCLiquorBot/pull/9#issuecomment-1100742949)
+
+
+# Work Report
+Full details can be found in Menu -> Activity [here](https://github.com/RcrossF/BCLiquorBot/projects/1). Work outside of that is documented here:
+All - Setup application on AWS - 1h
+Finn - Work on PR, testing - 3h
+Finn - Work on wiki - 30m
