@@ -18,7 +18,7 @@ The app's speed on a standardized search was measured before and after the chang
 Some products on the BC liquor site do not have corresponding images. This is a problem because a user would like to be able to know what to look for when they go to the store. Therefore, the app should fetch an alternative image from the web to show the user instead. [Issue](https://github.com/RcrossF/BCLiquorBot/issues/2).
 
 ### Implementation
-Implementing this ended up being more difficult than I thought it would be. Getting initial code that fetched an image from the web was not trivial as many websites like google images make it very difficult to scrape their pages. This was somewhat simplified as the image did not need to be downloaded for the app, but rather a url to a suitable image had to be fetched from the page. Ultimately, I chose to use Bing images as it had an easier website to scrape. Essentially, the relevant code first makes an HTTPS request to Bing images searching for the product we want an image for then uses beautiful soup (a python library) to parse the response from our request and find the first image the has "Image result for" in its alt text (this was found to be the first image shown for a search through some testing). 
+Implementing this ended up being more difficult than I thought it would be. All the changes for this PR can be found [here](https://github.com/RcrossF/BCLiquorBot/pull/11/files). Getting initial code that fetched an image from the web was not trivial as many websites like google images make it very difficult to scrape their pages. This was somewhat simplified as the image did not need to be downloaded for the app, but rather a url to a suitable image had to be fetched from the page. Ultimately, I chose to use Bing images as it had an easier website to scrape. Essentially, the relevant code first makes an HTTPS request to Bing images searching for the product we want an image for then uses beautiful soup (a python library) to parse the response from our request and find the first image the has "Image result for" in its alt text (this was found to be the first image shown for a search through some testing). 
 
 Another issue that arose was getting the relevant code to run. It was within an if statement that was supposedly checking if an image existed (shown below). However, the request in question was always returning a 301 error (permanently moved). After some investigation this was found to be the case since the request was requesting from the HTTP version of the web page and not the HTTPS. After a simple fix to the URL the code found the alternative images perfectly. 
 
@@ -29,12 +29,15 @@ if not requests.head(image, verify=False, timeout=2).ok:
     ...
 ```
 
+The third but somewhat tiny issue with the implementation of this PR was adding beautiful soup as a dependency in AWS lambda. This was done by adding beautiful soup as a layer to the lambda application. I did so by following this [tutorial](https://www.gcptutorials.com/article/how-to-use-requests-module-in-aws-lambda) but obviously using beautiful soup instead of requests. 
+
 ### Tests
-TODO
+To test this change I first ran queries to the liquor bot until I found a query that did not have an image in the results. After that, I uploaded my code to AWS and ran the liquor bot again. This time, it returned an image that it found from the web instead of image not found. For images of the testing please see the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/11). Testing throughout the implementation was also done using log statements in the code so I could see what went wrong. 
 
 # Work Report
 Full details can be found in Menu -> Activity [here](https://github.com/RcrossF/BCLiquorBot/projects/1). Work outside of that is documented here:
 All - Setup application on AWS - 1h \
 Finn - Work on PR, testing - 3h \
 Finn - Work on wiki - 30m \
-Owen - Work on PR, testing, figuring out how to use AWS - 6h 
+Owen - Work on PR, testing, figuring out how to use AWS - 6h \
+Owen - Work on wiki - 30m
