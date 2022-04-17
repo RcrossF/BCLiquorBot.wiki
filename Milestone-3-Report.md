@@ -34,7 +34,7 @@ TODO
 
 # Work Report
 Full details can be found in Menu -> Activity [here](https://github.com/RcrossF/BCLiquorBot/projects/1). Work outside of that is documented here:
-All - Setup application on AWS - 1h
-Finn - Work on PR, testing - 3h
-Finn - Work on wiki - 30m
-Owen - Work on PR, testing, figuring out how to use AWS - 6h
+All - Setup application on AWS - 1h \
+Finn - Work on PR, testing - 3h \
+Finn - Work on wiki - 30m \
+Owen - Work on PR, testing, figuring out how to use AWS - 6h 
