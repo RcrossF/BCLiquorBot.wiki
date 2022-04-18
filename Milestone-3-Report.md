@@ -32,7 +32,16 @@ if not requests.head(image, verify=False, timeout=2).ok:
 The third but somewhat tiny issue with the implementation of this PR was adding beautiful soup as a dependency in AWS lambda. This was done by adding beautiful soup as a layer to the lambda application. I did so by following this [tutorial](https://www.gcptutorials.com/article/how-to-use-requests-module-in-aws-lambda) but obviously using beautiful soup instead of requests. 
 
 ### Tests
-To test this change I first ran queries to the liquor bot until I found a query that did not have an image in the results. After that, I uploaded my code to AWS and ran the liquor bot again. This time, it returned an image that it found from the web instead of image not found. For images of the testing please see the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/11). Testing throughout the implementation was also done using log statements in the code so I could see what went wrong. 
+To test this change I first ran queries to the liquor bot until I found a query that did not have an image in the results. After that, I uploaded my code to AWS and ran the liquor bot again. This time, it returned an image that it found from the web instead of 'image not found'. For images of the testing please see the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/11). Testing throughout the implementation was also done using log statements in the code so I could see what went wrong. 
+
+## Better handling of empty search results 
+When a user would perform a search that had no results, the app just showed an empty top 5 result list. The issue with this is that users may think the app is not working properly and could not complete the search which would cause low user satisfaction. There should be a message that informs the user that their search was too narrow and that they will need to retry with a modified search to obtain any results.
+
+### Implementation
+
+
+### Tests
+To test this change I first ran queries to the liquor bot until I found a query that did not have any results to be used for future tests. I uploaded my code changes to the Liquorbot-searchDB lambda function in AWS and ran the same liquor bot search again. This had to be repeated multiple times to fix issues with my code changes but finally, it returned a message informing the user that there were no results within their search query and to retry with a different search. Here are some images taken during testing and they are also included in the relevant PR. [PR](https://github.com/RcrossF/BCLiquorBot/pull/11).
 
 # Work Report
 Full details can be found in Menu -> Activity [here](https://github.com/RcrossF/BCLiquorBot/projects/1). Work outside of that is documented here:
@@ -41,3 +50,5 @@ Finn - Work on PR, testing - 3h \
 Finn - Work on wiki - 30m \
 Owen - Work on PR, testing, figuring out how to use AWS - 6h \
 Owen - Work on wiki - 30m
+Michelle - Familiarize with AWS and slack API, work on PR, and testing - 
+Michelle - Work on wiki - 
