@@ -41,14 +41,14 @@ When a user would perform a search that had no results, the app just showed an e
 
 
 ### Tests
-To test this change I first ran queries to the liquor bot until I found a query that did not have any results to be used for future tests. I uploaded my code changes to the Liquorbot-searchDB lambda function in AWS and ran the same liquor bot search again. This had to be repeated multiple times to fix issues with my code changes but finally, it returned a message informing the user that there were no results within their search query and to retry with a different search. Here are some images taken during testing and they are also included in the relevant PR. [PR](https://github.com/RcrossF/BCLiquorBot/pull/11).
+To test this change I first ran queries to the liquor bot until I found a query that did not have any results to be used for future tests. I uploaded my code changes to the Liquorbot-searchDB lambda function in AWS and ran the same liquor bot search again. This had to be repeated multiple times to fix issues with my code changes but finally, it returned a message informing the user that there were no results within their search query and to retry with a different search. Here are some images taken during testing and they are also included in the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/11).
 
 # Work Report
-Full details can be found in Menu -> Activity [here](https://github.com/RcrossF/BCLiquorBot/projects/1). Work outside of that is documented here:
+Full details can be found in Menu -> Activity [here](https://github.com/RcrossF/BCLiquorBot/projects/1). Work outside of that is documented here: \
 All - Setup application on AWS - 1h \
 Finn - Work on PR, testing - 3h \
 Finn - Work on wiki - 30m \
 Owen - Work on PR, testing, figuring out how to use AWS - 6h \
-Owen - Work on wiki - 30m
-Michelle - Familiarize with AWS and slack API, work on PR, and testing - 
+Owen - Work on wiki - 30m \
+Michelle - Familiarize with AWS and slack API, work on PR, and testing - \
 Michelle - Work on wiki - 
