@@ -45,8 +45,8 @@ The largest issue faced when implementing this bug fix was the difficulty in und
 ### Tests
 To test this change I first ran queries to the liquor bot until I found a query that did not have any results to be used for future tests. I uploaded my code changes to the Liquorbot-searchDB lambda function in AWS and ran the same liquor bot search again. This had to be repeated multiple times to fix issues with my code changes but finally, it returned a message informing the user that there were no results within their search query and to retry with a different search. Here are some images that were taken during testing and they are also included in the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/12).
 
-The original search used that produced no results: 
-![IMG_5979](https://user-images.githubusercontent.com/63467867/163895030-48382dcf-0e1e-47c7-a1ab-bddb70710995.PNG)
+The original search that produced no results: 
+![IMG_5979](https://user-images.githubusercontent.com/63467867/163897421-2eb940b2-4e5c-4b44-96a4-9bf85dfe254a.jpg)
 
 The original response message from this search: 
 ![IMG_5978](https://user-images.githubusercontent.com/63467867/163895040-51d9d054-ea62-404a-a608-a2d535e81dc0.jpg)
