@@ -35,13 +35,24 @@ The third but somewhat tiny issue with the implementation of this PR was adding 
 To test this change I first ran queries to the liquor bot until I found a query that did not have an image in the results. After that, I uploaded my code to AWS and ran the liquor bot again. This time, it returned an image that it found from the web instead of 'image not found'. For images of the testing please see the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/11). Testing throughout the implementation was also done using log statements in the code so I could see what went wrong. 
 
 ## Better handling of empty search results 
-When a user would perform a search that had no results, the app just showed an empty top 5 result list. The issue with this is that users may think the app is not working properly and could not complete the search which would cause low user satisfaction. There should be a message that informs the user that their search was too narrow and that they will need to retry with a modified search to obtain any results.
+When a user would perform a search that had no results, the app just showed an empty top 5 result list. The issue with this is that users may think the app is not working properly and could not complete the search which would cause low user satisfaction. There should be a message that informs the user that their search was too narrow and that they will need to retry with a modified search to obtain any results. [Issue](https://github.com/RcrossF/BCLiquorBot/issues/5)
 
 ### Implementation
+The first step in implementing this bug fix was to create a new environment variable and add it to the AWS. This environment variable was named RETURN_NO_RESULTS its value was set to be {"type":"context","elements": [{"type": "mrkdwn","text": "Sorry, there are no results that match your search :( Please try again with a modified search!"}]}. It is used to create a context block containing the empty results message in the Slack API. Next, the code had to be changed in the Liquorbot-searchDB lambda function to use this new variable and have it printed on the user's screen on Slack. To do this a boolean was created and was used as a check for whether there are any listings that resulted from the search, if there were not any then an instance of RETURN_NO_RESULTS was created and added as a block to the return modal. 
 
+The largest issue faced when implementing this bug fix was the difficulty in understanding how to create a new block for the Slack API without any errors. Originally, I was trying to update it within two different pre-existing environment variables, MODAL_DRINK_CARD_TEMPLATE and RETURN_MODAL_TEMPLATE, by replacing text portions of these variables with the empty search result message but this led to many errors. In the end, it was found to be significantly easier to create a new context block environment variable that's only purpose is to be a response message when there are no results. This will also make it easier for developers in the future if this application expands since now any change to the message only has to be done in the one spot where the environment variable is initialized even if it is used across many files. 
 
 ### Tests
-To test this change I first ran queries to the liquor bot until I found a query that did not have any results to be used for future tests. I uploaded my code changes to the Liquorbot-searchDB lambda function in AWS and ran the same liquor bot search again. This had to be repeated multiple times to fix issues with my code changes but finally, it returned a message informing the user that there were no results within their search query and to retry with a different search. Here are some images taken during testing and they are also included in the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/11).
+To test this change I first ran queries to the liquor bot until I found a query that did not have any results to be used for future tests. I uploaded my code changes to the Liquorbot-searchDB lambda function in AWS and ran the same liquor bot search again. This had to be repeated multiple times to fix issues with my code changes but finally, it returned a message informing the user that there were no results within their search query and to retry with a different search. Here are some images that were taken during testing and they are also included in the relevant [PR](https://github.com/RcrossF/BCLiquorBot/pull/12).
+
+The original search used that produced no results: 
+![IMG_5979](https://user-images.githubusercontent.com/63467867/163895030-48382dcf-0e1e-47c7-a1ab-bddb70710995.PNG)
+
+The original response message from this search: 
+![IMG_5978](https://user-images.githubusercontent.com/63467867/163895040-51d9d054-ea62-404a-a608-a2d535e81dc0.jpg)
+
+The friendly response message after the bug fix from this search: 
+![IMG_5980](https://user-images.githubusercontent.com/63467867/163895052-0d92f760-4dbc-4504-9ad7-3ccaf93e90f0.jpg)
 
 # Work Report
 Full details can be found in Menu -> Activity [here](https://github.com/RcrossF/BCLiquorBot/projects/1). Work outside of that is documented here: \
@@ -50,5 +61,5 @@ Finn - Work on PR, testing - 3h \
 Finn - Work on wiki - 30m \
 Owen - Work on PR, testing, figuring out how to use AWS - 6h \
 Owen - Work on wiki - 30m \
-Michelle - Familiarize with AWS and slack API, work on PR, and testing - \
-Michelle - Work on wiki - 
+Michelle - Familiarize with AWS and slack API, work on PR, and testing - 2.5h \
+Michelle - Work on wiki - 30 min
